@@ -1,0 +1,19 @@
+# expectedError: Duplicate value: "10.10.10.0/24"
+# Invalid: duplicate CIDR entries in the same peer networks list (x-kubernetes-list-type: set).
+apiVersion: policy.networking.k8s.io/v1alpha2
+kind: ClusterNetworkPolicy
+metadata:
+  name: cidr-duplicate-networks
+spec:
+  tier: Admin
+  priority: 10
+  subject:
+    namespaces:
+      matchLabels:
+        kubernetes.io/metadata.name: sensitive-ns
+  egress:
+    - action: Deny
+      to:
+        - networks:
+            - "10.10.10.0/24"
+            - "10.10.10.0/24"
